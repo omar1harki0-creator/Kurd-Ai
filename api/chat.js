@@ -5,25 +5,31 @@ export default async function handler(req, res) {
   }
 
   try {
-    const { message } = req.body || {};
+    const { prompt, message, mode, language, style } = req.body || {};
+    const userMessage = prompt || message;
 
-    if (!message || typeof message !== "string") {
-      return res.status(400).json({ error: "نامەکە بنووسە" });
+    if (!userMessage) {
+      return res.status(400).json({ error: "No message provided" });
     }
 
     const response = await fetch(
-      "https://api.openai.com/v1/responses",
+      "https://api.openai.com/v1/chat/completions",
       {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
-          Authorization: `Bearer ${process.env.OPENAI_API_KEY}`
+          Authorization: `Bearer ${process.env.OPENAI_API_KEY}`,
         },
         body: JSON.stringify({
           model: "gpt-4o-mini",
-          instructions: "You are KURD AI. Reply in Sorani Kurdish unless asked otherwise.",
-          input: message
-        })
+          messages: [
+            {
+              role: "system",
+              content: `You are KURD AI. Reply in Sorani Kurdish unless the user asks for another language. Mode: ${mode || "chat"}. Language: ${language || "Sorani Kurdish"}. Style: ${style || "friendly"}.`,
+            },
+            { role: "user", content: userMessage },
+          ],
+        }),
       }
     );
 
@@ -31,18 +37,14 @@ export default async function handler(req, res) {
 
     if (!response.ok) {
       return res.status(response.status).json({
-        error: data.error?.message || "OpenAI error"
+        error: data.error?.message || "OpenAI API error",
       });
     }
 
-    const answer = data.output
-      ?.flatMap(item => item.content || [])
-      .find(item => item.type === "output_text")?.text || "";
-
-    return res.status(200).json({ answer });
-
+    return res.status(200).json({
+      text: data.choices[0].message.content,
+    });
   } catch (error) {
-    return res.status(500).json({ error: "هەڵەیەک ڕوویدا" });
+    return res.status(500).json({ error: "Server error" });
   }
 }
-
