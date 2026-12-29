@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ku" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0b0a14">
+<title>KURD AI</title>
+<style>
+:root{--bg:#0b0a14;--panel:#151321;--line:#302b45;--purple:#8b5cf6;--text:#f7f4ff;--muted:#aaa4c1}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% 0,#342052 0,transparent 34%),var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main{max-width:620px;margin:auto;min-height:100vh;padding:20px 16px 34px}.head{display:flex;align-items:center;gap:11px;margin-bottom:25px}.logo{width:45px;height:45px;border-radius:15px;background:linear-gradient(135deg,#a855f7,#4f46e5);display:grid;place-items:center;font-size:24px;box-shadow:0 5px 25px #7c3aed55}h1{font-size:21px;margin:0}header p{margin:3px 0 0;font-size:11px;color:var(--muted)}.chip{margin-right:auto;border:1px solid #493967;background:#211933;color:#d6c2ff;border-radius:30px;padding:6px 10px;font-size:10px}
+.hero{text-align:center;margin-bottom:20px}.hero h2{font-size:26px;line-height:1.45;margin:0}.hero h2 span{color:#b99aff}.hero p{font-size:13px;line-height:1.8;color:var(--muted);margin:8px 0 17px}
+.tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:18px}.tile{border:1px solid var(--line);background:linear-gradient(145deg,#1b172b,#141220);border-radius:17px;padding:13px;text-align:right;color:var(--text);cursor:pointer}.tile strong{display:block;font-size:13px;margin:5px 0}.tile small{color:var(--muted);font-size:10px}.tile .em{font-size:18px}
+.card{border:1px solid var(--line);background:#151321;border-radius:18px;padding:14px}.tabs{display:flex;gap:7px;overflow:auto;padding-bottom:12px}.tab{white-space:nowrap;border:1px solid #302b45;background:#211d30;color:#ddd5f3;border-radius:20px;padding:8px 11px;font-size:11px;cursor:pointer}.tab.active{background:#7044d9;color:white;border-color:#9a72ff}
+.label{font-size:12px;color:var(--muted);display:block;margin:9px 0}.field,select{width:100%;border:1px solid #383149;background:#0d0b16;color:#f7f4ff;border-radius:12px;padding:12px;font:inherit;font-size:13px}.field{min-height:115px;resize:vertical}.controls{display:grid;grid-template-columns:1fr 1fr;gap:8px}.go{width:100%;border:0;border-radius:12px;padding:13px;margin-top:12px;background:linear-gradient(100deg,#8b5cf6,#4f46e5);color:white;font-weight:700;font-size:14px;cursor:pointer}.go:disabled{opacity:.55}.result{margin-top:14px;white-space:pre-wrap;line-height:1.9;font-size:14px;word-break:break-word}.actions{display:flex;gap:8px;margin-top:10px}.secondary{border:1px solid var(--line);background:#211d30;color:#eee;border-radius:10px;padding:9px 12px}.notice{font-size:11px;color:var(--muted);text-align:center;margin-top:15px}
+</style></head><body><main>
+<header class="head"><div class="logo">✦</div><div><h1>KURD AI</h1><p>یارمەتی‌دەری زیرەکی دەستکرد بە زمانی کوردی</p></div><span class="chip">GPT • AI</span></header>
+<section class="hero"><h2>سڵاو! 👋<br><span>با شتێکی جوان دروست بکەین</span></h2><p>پرۆمپت، بیرۆکە، نووسین و وەرگێڕان بە یارمەتی AI دروست بکە.</p></section>
+<section class="tiles">
+<button class="tile" onclick="setMode('video')"><span class="em">🎬</span><strong>پرۆمپتی ڤیدیۆ</strong><small>بۆ Flow و Runway</small></button>
+<button class="tile" onclick="setMode('story')"><span class="em">📖</span><strong>چیرۆکی نووسین</strong><small>چیرۆک و دیمەنەکان</small></button>
+<button class="tile" onclick="setMode('translate')"><span class="em">🌐</span><strong>وەرگێڕان</strong><small>وەرگێڕانی دەق</small></button>
+<button class="tile" onclick="setMode('writer')"><span class="em">✍️</span><strong>یارمەتی نووسین</strong><small>پۆست و دەقی جوان</small></button></section>
+<section class="card"><div class="tabs">
+<button class="tab active" data-mode="chat">💬 چات</button><button class="tab" data-mode="video">🎥 ڤیدیۆ</button><button class="tab" data-mode="image">🖼️ وێنە</button><button class="tab" data-mode="story">📚 چیرۆک</button><button class="tab" data-mode="writer">✍️ نووسین</button><button class="tab" data-mode="translate">🌍 وەرگێڕان</button></div>
+<label class="label" id="promptLabel">پرسیار یان داواکارییەکەت بنووسە</label><textarea class="field" id="prompt" placeholder="بۆ نموونە: چیرۆکێکی کوردی خۆش بنووسە..."></textarea>
+<div class="controls"><div><label class="label">زمان</label><select id="lang"><option>کوردی سۆرانی</option><option>English</option><option>عربي</option><option>Türkçe</option></select></div><div><label class="label">شێواز</label><select id="style"><option>دروست و سەرنجڕاکێش</option><option>کورت و ڕوون</option><option>ورد و سینەمائی</option><option>فەرمی</option><option>خۆش و گاڵتەجاڕ</option></select></div></div>
+<button class="go" id="go">✨ چاتکردن</button><div class="result" id="result" hidden></div><div class="actions" id="actions" hidden><button class="secondary" onclick="copyResult()">📋 کۆپی</button><button class="secondary" onclick="clearResult()">پاککردنەوە</button></div></section>
+<p class="notice">KURD AI • کلیلەی API لە سێرڤەر پارێزراوە و لە براوزەر نیشان نادرێت.</p></main>
+<script>
+let mode='chat';const labels={chat:'پرسیار یان داواکارییەکەت بنووسە',video:'بیرۆکەی ڤیدیۆکەت بنووسە',image:'وێنەی دڵخوازت بە وردی باس بکە',story:'بابەت و کارەکتەرەکانی چیرۆک بنووسە',writer:'دەقی پێویستت یان بابەتەکە بنووسە',translate:'دەقەکە بنووسە و زمانەکە دیاری بکە'};
+const buttons={chat:'✨ چاتکردن',video:'🎬 دروستکردنی پرۆمپتی ڤیدیۆ',image:'🖼️ دروستکردنی پرۆمپتی وێنە',story:'📖 دروستکردنی چیرۆک',writer:'✍️ دروستکردنی دەق',translate:'🌐 وەرگێڕان'};
+function setMode(m){mode=m;document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('active',t.dataset.mode===m));document.getElementById('promptLabel').textContent=labels[m];document.getElementById('go').textContent=buttons[m];document.getElementById('prompt').placeholder=labels[m]}
+document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>setMode(t.dataset.mode)));
+async function run(){let p=document.getElementById('prompt').value.trim();if(!p){document.getElementById('prompt').focus();return}let b=document.getElementById('go'),out=document.getElementById('result');b.disabled=true;b.textContent='⏳ تکایە چاوەڕێ بکە...';out.hidden=false;out.textContent='AI لەسەر داواکارییەکەت کار دەکات...';document.getElementById('actions').hidden=true;
+try{let r=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({prompt:p,mode,language:document.getElementById('lang').value,style:document.getElementById('style').value})});let d=await r.json();if(!r.ok)throw Error(d.error||'هەڵەیەک ڕوویدا');out.textContent=d.text;document.getElementById('actions').hidden=false}catch(e){out.textContent='هەڵە: '+e.message}finally{b.disabled=false;b.textContent=buttons[mode]}}
+document.getElementById('go').addEventListener('click',run);
+function copyResult(){navigator.clipboard.writeText(document.getElementById('result').textContent).then(()=>alert('کۆپی کرا!'))}
+function clearResult(){document.getElementById('result').hidden=true;document.getElementById('result').textContent='';document.getElementById('actions').hidden=true}
+</script></body></html>
